@@ -12,9 +12,8 @@
 ```
 assets/
   css/style.css   디자인 전체 (세 언어 공통)
-  js/main.js      동작: 첫 화면 슬라이드, 예약 폼, 비포·애프터 비교, 오시는 길 영상
+  js/main.js      동작: 첫 화면 슬라이드, 예약 폼, 비포·애프터 비교, 오시는 길 영상 구간 이동
   img/            사진 (파일명으로 용도 구분)
-  video/          오시는 길 영상 (언어별 자막)
 ```
 
 ---
@@ -75,8 +74,8 @@ AI 도구용 작업 규칙은 `AGENTS.md` 에 정리해 두었습니다.
 python3 -m http.server 8000
 ```
 
-브라우저에서 http://localhost:8000 을 엽니다. 이 방식에서는 예약 폼 접수와 영상 구간 이동이 동작하지 않으며, Netlify에 올리면 정상 동작합니다.
+브라우저에서 http://localhost:8000 을 엽니다. 이 방식에서는 예약 폼 접수가 동작하지 않으며, Netlify에 올리면 정상 동작합니다.
 
 ---
 
-원본: Framer 사이트(https://streamlined-building-192790.framer.app)의 3개 언어 화면을 2026년 12월 3일에 HTML로 옮겼습니다. 사진·영상은 같은 사이트에서 사용하던 파일입니다.
+원본: Framer 사이트(https://streamlined-building-192790.framer.app)의 3개 언어 화면을 2026년 12월 3일에 HTML로 옮겼습니다. 사진은 같은 사이트에서 사용하던 파일입니다. 오시는 길 영상은 Brand7 유튜브 채널에 일부 공개로 올려 삽입했습니다(한국어 OUMb00SQ2S4, 영어 he4O_uTxkeo, 일본어 li9FEA-f8ew). 영상을 바꾸려면 세 HTML 파일의 `routeVideo` 주소 속 영상 ID를 바꾸세요.

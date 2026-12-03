@@ -200,17 +200,29 @@ $$('.ba-slider').forEach(sl => {
   range.addEventListener('input', () => set(+range.value)); // keyboard ← →
 });
 
-/* ---------- Route video: tap a step to jump; highlight the current step ---------- */
+/* ---------- Route video (YouTube embed): tap a step to jump; highlight the current step ---------- */
 const rv = $('#routeVideo'), rsteps = $$('#routeSteps li');
 if (rv && rsteps.length) {
+  let player = null;
+  const highlight = () => {
+    if (!player || !player.getCurrentTime) return;
+    const t = player.getCurrentTime();
+    let cur = 0; rsteps.forEach((li, i) => { if (t >= parseFloat(li.dataset.t)) cur = i; });
+    rsteps.forEach((li, i) => li.classList.toggle('on', i === cur));
+  };
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player(rv, { events: { onReady: () => setInterval(highlight, 500) } });
+  };
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(api);
   rsteps.forEach(li => {
     li.tabIndex = 0; li.setAttribute('role', 'button');
-    const go = () => { rv.currentTime = parseFloat(li.dataset.t); rv.play().catch(() => {}); };
+    const go = () => {
+      if (!player || !player.seekTo) return;
+      player.seekTo(parseFloat(li.dataset.t), true); player.playVideo();
+    };
     li.addEventListener('click', go);
     li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-  });
-  rv.addEventListener('timeupdate', () => {
-    let cur = 0; rsteps.forEach((li, i) => { if (rv.currentTime >= parseFloat(li.dataset.t)) cur = i; });
-    rsteps.forEach((li, i) => li.classList.toggle('on', i === cur));
   });
 }

@@ -287,6 +287,7 @@ body{margin:0;background:#fbfaf6}
 .aura-content .route-grid{display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: clamp(32px, 6cqw, 80px); align-items: center;}
 .aura-content .phone{background: rgb(13, 29, 22); padding: 10px; border: 1px solid rgba(255, 255, 255, 0.14);}
 .aura-content .phone video{width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: rgb(0, 0, 0);}
+.aura-content .phone iframe{display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; background: rgb(0, 0, 0);}
 .aura-content .route-steps{list-style: none; counter-reset: rs 0; display: grid; gap: 2px; margin-top: 28px;}
 .aura-content .route-steps li{counter-increment: rs 1; display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding: 14px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer;}
 .aura-content .route-steps li::before{content: "STEP " counter(rs); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--gold);}
