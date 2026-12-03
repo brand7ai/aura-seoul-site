@@ -11,35 +11,38 @@ const PHONE = '+82 10-4037-5989';
 
 const TEXT = {
   ko: {
-    dateOne: '희망 날짜', dateStart: '시작일 (DAY 1)', pickStart: '시작일 선택',
+    dateOne: '희망 날짜', dateStart: '첫 수업 희망일',
+    schedule3: s => `첫 수업 희망일 ${s} + 나머지 2일은 상담 때 결정`,
     week: ['일','월','화','수','목','금','토'],
     fmt: (d, w) => `${d.getMonth() + 1}/${d.getDate()}(${w})`,
     needAgree: '개인정보 수집·이용에 동의해 주세요.',
     needFields: '이름, 연락처, 희망 날짜를 확인해 주세요.',
     sending: '보내는 중…',
-    done3: s => `3DAY · ${s} 일정으로 접수되었습니다. 담당자가 곧 확인 연락을 드릴게요.`,
+    done3: s => `3DAY · 첫 수업 희망일 ${s}로 접수되었습니다. 나머지 2일은 담당자가 확인 전화를 드릴 때 함께 정해요. 시간은 모두 한국 시간입니다.`,
     failed: `지금은 온라인 접수를 보낼 수 없습니다. 전화(${PHONE})로 예약해 주세요.`,
     pause: '슬라이드 자동 전환 멈추기', play: '슬라이드 자동 전환 시작'
   },
   en: {
-    dateOne: 'Preferred date', dateStart: 'Start date (Day 1)', pickStart: 'Choose a start date',
+    dateOne: 'Preferred date', dateStart: 'First class date',
+    schedule3: s => `First class ${s} + other 2 days to be set on the call`,
     week: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
     fmt: (d, w) => `${w}, ${d.toLocaleString('en-US', { month: 'short' })} ${d.getDate()}`,
     needAgree: 'Please agree to the collection and use of your details.',
     needFields: 'Please check your name, phone number and preferred date.',
     sending: 'Sending…',
-    done3: s => `Your three-day request (${s}) has been received. Our team will call soon to confirm.`,
+    done3: s => `Your three-day request (first class ${s}) has been received. Our team will call to confirm, and we’ll set your other two days together. All times are Korea time (KST).`,
     failed: `We couldn’t send your request online right now. Please call us at ${PHONE} to book.`,
     pause: 'Pause slideshow', play: 'Play slideshow'
   },
   ja: {
-    dateOne: 'ご希望日', dateStart: '開始日（DAY 1）', pickStart: '開始日を選択',
+    dateOne: 'ご希望日', dateStart: '初回のご希望日',
+    schedule3: s => `初回ご希望日 ${s} + 残り2日は電話で相談予定`,
     week: ['日','月','火','水','木','金','土'],
     fmt: (d, w) => `${d.getMonth() + 1}/${d.getDate()}(${w})`,
     needAgree: '個人情報の収集・利用に同意してください。',
     needFields: 'お名前・電話番号・ご希望日をご確認ください。',
     sending: '送信中…',
-    done3: s => `3日間コース（${s}）のご予約リクエストを受け付けました。スタッフから確認のご連絡を差し上げます。`,
+    done3: s => `3日間コース（初回ご希望日 ${s}）のご予約リクエストを受け付けました。残りの2日はスタッフからのご連絡の際に一緒に決めます。時間はすべて韓国時間（KST）です。`,
     failed: `ただいまオンラインで送信できません。お電話（${PHONE}）でご予約ください。`,
     pause: 'スライドショーを一時停止', play: 'スライドショーを再生'
   }
@@ -110,23 +113,21 @@ $$('[data-program]').forEach(b => b.addEventListener('click', () => {
   if (r) { r.checked = true; updateDates(); }
 }));
 
-/* ---------- Dates (3-day class = start date + next two days) ---------- */
+/* ---------- Dates (3-day class = first class date; the other two days are set on the call) ---------- */
 const dateInput = $('#date'), datesBox = $('#dates'), dateLabel = $('#dateLabel');
 const seoulToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 if (dateInput) dateInput.min = seoulToday;
 const is3 = () => { const p = $('#p2'); return !!(p && p.checked); };
 const fmt = d => T.fmt(d, T.week[d.getDay()]);
-function threeDays() {
+function firstDay() {
   if (!dateInput || !dateInput.value) return null;
   const [y, m, d] = dateInput.value.split('-').map(Number);
-  return [0, 1, 2].map(i => new Date(y, m - 1, d + i));
+  return new Date(y, m - 1, d);
 }
 function updateDates() {
   if (!dateInput) return;
   if (dateLabel) dateLabel.textContent = is3() ? T.dateStart : T.dateOne;
   datesBox && datesBox.classList.toggle('show', is3());
-  const ds = threeDays();
-  ['d1', 'd2', 'd3'].forEach((id, i) => { const el = document.getElementById(id); if (el) el.textContent = ds ? fmt(ds[i]) : T.pickStart; });
 }
 $$('input[name=program]').forEach(r => r.addEventListener('change', updateDates));
 dateInput && dateInput.addEventListener('change', updateDates);
@@ -158,8 +159,8 @@ if (form) {
     if (!f.namedItem('agree').checked) { status.textContent = T.needAgree; return; }
     if (!ok) { status.textContent = T.needFields; return; }
 
-    const ds = threeDays();
-    const schedule = is3() && ds ? ds.map(fmt).join(' · ') : (ds ? fmt(ds[0]) : '');
+    const ds = firstDay();
+    const schedule = ds ? (is3() ? T.schedule3(fmt(ds)) : fmt(ds)) : '';
     const sf = $('#scheduleField'); if (sf) sf.value = schedule;
 
     const btn = form.querySelector('[type=submit]'); const label = btn.textContent;
@@ -167,7 +168,7 @@ if (form) {
     try {
       const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
       if (!res.ok) throw new Error(res.status);
-      if (is3() && ds) $('#doneText').textContent = T.done3(schedule);
+      if (is3() && ds) $('#doneText').textContent = T.done3(fmt(ds));
       form.style.display = 'none';
       $('#formDone').style.display = 'block';
     } catch (err) {

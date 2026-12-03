@@ -109,7 +109,7 @@
         <div class="prog-visual v2"><span class="en">3DAY 클래스</span></div>
         <div class="prog-body">
           <h3>단계별로 깊어지는 집중 케어</h3>
-          <p class="desc"><span>시작일만 고르면</span> <span>이어지는 이틀이 자동으로 예약됩니다.</span></p>
+          <p class="desc"><span>첫 수업일부터 2주 안에</span> <span>원하는 3일을 고르세요.</span> <span>연속하지 않아도 됩니다.</span></p>
           <div class="curri"><b class="curri-h">CURRICULUM</b>
             <ol class="days3">
               <li><em>DAY 1</em><span class="day-course"><span>웰컴티 → <strong>피부 상태 확인</strong></span><span class="day-join"> → </span><span>클렌징 → 도브 → <span class="day-finish">글로우 메이크업</span></span></span></li>
@@ -239,11 +239,11 @@
     <div class="reveal">
       <span class="eyebrow">Reservation</span>
       <h2 class="h2">첫 체험,<br>지금 예약하세요</h2>
-      <p class="lead"><span class="ko-unit">남겨주신 연락처로</span> <span class="ko-unit">담당자가 확인 전화를 드려</span><br><span class="ko-unit">원하시는 날짜와 시간을</span> <span class="ko-unit">확정해 드립니다.</span></p>
+      <p class="lead"><span class="ko-unit">남겨주신 연락처로</span> <span class="ko-unit">담당자가 확인 전화를 드려</span><br><span class="ko-unit">원하시는 날짜와 시간(한국 시간)을</span> <span class="ko-unit">확정해 드립니다.</span></p>
       <ul class="reserve-points">
         <li>1DAY $20 · 멀티 스틱 밤 선물</li>
-        <li>3DAY $30 · 연속 3일 · ₩80,000 상당 선물</li>
-        <li>3DAY는 시작일만 고르면 다음 두 날짜 자동 지정</li>
+        <li>3DAY $30 · 첫 수업일부터 2주 안에 원하는 3일 · ₩80,000 상당 선물</li>
+        <li>3DAY는 첫 수업 희망일만 고르면, 나머지 2일은 상담 때 정해요</li>
       </ul>
       <div class="contact-line">전화 예약 · 상담
         <a class="contact-call" href="tel:+821040375989">
@@ -269,15 +269,14 @@
         </div>
         <div class="row2">
           <div class="field"><label for="date" id="dateLabel">희망 날짜</label><input id="date" name="date" type="date" required></div>
-          <div class="field"><label for="time">희망 시간대</label>
+          <div class="field"><label for="time">희망 시간대 (한국 시간)</label>
             <select id="time" name="time"><option>오전</option><option>오후</option><option>저녁</option></select>
           </div>
         </div>
         <div class="dates" id="dates" aria-live="polite">
-          3DAY 예약 일정 (연속 3일)
-          <ol><li><small>DAY 1</small><span id="d1">-</span></li><li><small>DAY 2</small><span id="d2">-</span></li><li><small>DAY 3</small><span id="d3">-</span></li></ol>
+          3DAY 예약 안내<br>나머지 2일은 첫 수업일로부터 2주 안에서 상담 때 함께 정합니다.
         </div>
-        <p class="date-note"><span class="ko-unit">3DAY 예) 시작일을 <b>11일</b>로 고르면</span> <span class="ko-unit"><b>11 · 12 · 13일</b> 연속 3일로 예약됩니다.</span></p>
+        <p class="date-note">예약 시간은 모두 <b>한국 시간(KST)</b> 기준입니다.</p>
         <div class="field"><label for="memo">고민 · 요청 사항 <span>(선택)</span></label><textarea id="memo" name="memo" placeholder="예) 얼굴 붓기가 심해요, 민감성 피부예요"></textarea></div>
         <label class="agree"><input type="checkbox" id="agree" name="agree" value="yes" required>개인정보 수집·이용(이름, 연락처 / 예약 확인 목적 / 상담 완료 후 파기)에 동의합니다.</label>
         <button type="submit" class="btn btn-primary">체험 예약 신청하기</button>
@@ -299,8 +298,8 @@
       <h2 class="h2">자주 묻는 질문</h2>
     </div>
     <div class="faq reveal">
-      <details><summary>1DAY와 3DAY는 무엇이 다른가요?</summary><p>1DAY는 하루(웰컴티 → 피부진단 → 클렌징 → 도브 → 글로우 메이크업) 진행됩니다. 3DAY는 연속 3일 동안 진행되며, 둘째 날은 이너뷰티 딥톡스, 셋째 날은 이너뷰티 콜라겐 단계가 포함됩니다.</p></details>
-      <details><summary>3DAY 날짜는 어떻게 정하나요?</summary><p><span class="ko-unit">시작일 하루만 고르시면</span> <span class="ko-unit">다음 두 날짜가 연속으로 자동 지정됩니다.</span> <span class="ko-unit">예를 들어 11일을 고르면</span> <span class="ko-unit">11·12·13일에 진행됩니다.</span></p></details>
+      <details><summary>1DAY와 3DAY는 무엇이 다른가요?</summary><p>1DAY는 하루(웰컴티 → 피부진단 → 클렌징 → 도브 → 글로우 메이크업) 진행됩니다. 3DAY는 첫 수업일로부터 2주 안에 원하는 3일을 골라 듣는 클래스입니다. 연속하지 않아도 되고, 결제는 한 번만 하시면 됩니다. 둘째 날은 이너뷰티 딥톡스, 셋째 날은 이너뷰티 콜라겐 단계가 포함됩니다.</p></details>
+      <details><summary>3DAY 날짜는 어떻게 정하나요?</summary><p><span class="ko-unit">예약할 때는 첫 수업 희망일만 고르세요.</span> <span class="ko-unit">나머지 2일은 첫 수업일로부터 2주 안에서</span> <span class="ko-unit">상담 때 함께 정합니다.</span> <span class="ko-unit">시간은 모두 한국 시간 기준입니다.</span></p></details>
       <details><summary>선물은 무엇인가요?</summary><p>1DAY는 멀티 스틱 밤 1개(₩29,000 상당), 3DAY는 멀티 스틱 밤 + 치약·칫솔 + 클렌징 여행용 세트(₩80,000 상당)를 드립니다. 선물 구성은 센터 사정에 따라 변경될 수 있습니다.</p></details>
       <details><summary>체험가는 누구나 받을 수 있나요?</summary><p>아우라서울에 처음 방문하시는 고객님께 1인 1회 적용됩니다.</p></details>
       <details><summary>체험 후 등록을 꼭 해야 하나요?</summary><p>아니요. 체험만 받으셔도 괜찮습니다. <span class="ko-unit">원하실 때만</span> <span class="ko-unit">다음 관리를 안내해 드립니다.</span></p></details>
